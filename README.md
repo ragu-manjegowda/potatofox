@@ -56,6 +56,10 @@ light and dark with firefox's system theme state via `light-dark(...)`.
 - customize colors by editing the `--uc-solarized-*` variables in `chrome/userChrome.css`
 - disable the built-in theme by adding `user_pref("uc.theme.no-solarized", true);` to `user.js`
 - external firefox theme extensions may conflict with these local chrome colors
+- the sidebery config ships with color scheme set to `system` (auto light/dark) so
+  the solarized sidebar colors resolve correctly (required on macos). if you disable
+  the built-in theme and use a different firefox theme, set sidebery settings > appearance >
+  color scheme back to `firefox` so sidebery follows that theme instead
 
 ## install instructions
 
@@ -78,7 +82,7 @@ and user.js file into your firefox profiles directory
 git clone https://codeberg.org/da157/potatofox.git
 cd potatofox
 ln -sr user.js chrome ~/.mozilla/firefox/<profile> # linux
-cp -r user.js chrome ~/library/application support/firefox/profiles/<profile> # macos
+ln -sr user.js chrome "$HOME/Library/Application Support/Firefox/Profiles/<profile>" # macos
 ```
 
 #### using [nyoom](https://github.com/ryanccn/nyoom)

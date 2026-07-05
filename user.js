@@ -75,7 +75,7 @@ user_pref("browser.theme.content-theme", 2);
 user_pref("browser.theme.toolbar-theme", 2);
 
 
-// sideberry: theme preferences - follow system theme
+// sidebery: theme preferences - follow system theme
 user_pref("svg.context-properties.content.enabled", true);
 
 
