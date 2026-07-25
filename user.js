@@ -60,6 +60,7 @@ user_pref("browser.fullscreen.exit_on_escape", false);
 user_pref("extensions.pocket.enabled", false);
 user_pref("accessibility.force_disabled", 1);
 user_pref("media.ffmpeg.vaapi.enabled", true);
+user_pref("media.webrtc.camera.allow-pipewire", true);
 
 user_pref("browser.download.open_pdf_attachments_inline", false);
 user_pref("browser.download.viewableInternally.enabledTypes", "xml,svg,webp,avif,jxl");
