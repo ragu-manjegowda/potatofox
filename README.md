@@ -82,8 +82,16 @@ and user.js file into your firefox profiles directory
 git clone https://codeberg.org/da157/potatofox.git
 cd potatofox
 ln -sr user.js chrome ~/.mozilla/firefox/<profile> # linux
-ln -sr user.js chrome "$HOME/Library/Application Support/Firefox/Profiles/<profile>" # macos
+
+# macos: the content sandbox cannot load userContent.css through an external
+# chrome symlink, so link user.js but copy the chrome directory.
+profile="$HOME/Library/Application Support/Firefox/Profiles/<profile>"
+ln -s "$PWD/user.js" "$profile/user.js"
+mkdir -p "$profile/chrome"
+cp -R chrome/. "$profile/chrome/"
 ```
+
+On macOS, repeat the `cp -R` command after changing or updating PotatoFox.
 
 #### using [nyoom](https://github.com/ryanccn/nyoom)
 
