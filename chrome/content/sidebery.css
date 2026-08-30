@@ -48,15 +48,25 @@
     }
   }
 
-  @media (max-width: 40px) {
+  /* The Firefox collapsed sidebar is 46px wide to match the AwesomeWM panel. */
+  @media (max-width: 52px) {
     .TabsPanel {
       --tabs-indent: 0px !important;
     }
     .bookmarks-tree {
       --bookmarks-indent: 0px !important;
     }
-    .Tab:not([data-active="true"]) .close {
+    .Tab .title,
+    .Tab .t-box,
+    .Tab .twisty,
+    .Tab .close {
       display: none !important;
+    }
+    .Tab .body {
+      justify-content: center !important;
+    }
+    .Tab .fav {
+      margin: 0 !important;
     }
   }
 
@@ -236,6 +246,19 @@
 
     & svg {
       margin: 0 var(--tabs-inner-gap) 0 calc(var(--tabs-inner-gap) + 2px);
+    }
+  }
+
+  /* Keep the new-tab control icon-only when the sidebar is collapsed. */
+  @media (max-width: 52px) {
+    .TabsPanel .new-tab-btns .new-tab-btn {
+      justify-content: center !important;
+    }
+    .TabsPanel .new-tab-btns .new-tab-btn::after {
+      content: none !important;
+    }
+    .TabsPanel .new-tab-btns svg {
+      margin: 0 !important;
     }
   }
 }
