@@ -62,9 +62,13 @@ user_pref("accessibility.force_disabled", 1);
 user_pref("media.ffmpeg.vaapi.enabled", true);
 user_pref("media.webrtc.camera.allow-pipewire", true);
 
+// View explicit PDF URLs in Firefox, but save attachment downloads without
+// handing the completed file to Firefox or another external application.
+user_pref("pdfjs.disabled", false);
 user_pref("browser.download.open_pdf_attachments_inline", false);
 user_pref("browser.download.viewableInternally.enabledTypes", "xml,svg,webp,avif,jxl");
 user_pref("browser.helperApps.neverAsk.saveToDisk", "application/pdf,application/x-pdf,application/octet-stream");
+user_pref("browser.helperApps.neverAsk.openFile", "");
 
 // The restore script intentionally sideloads pinned XPIs into the profile.
 // Do not let Firefox auto-disable those restored extensions on startup.
