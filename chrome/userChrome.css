@@ -5,6 +5,9 @@
 @import url("vars.css");
 
 :root {
+  --font-family: "Hack Nerd Font Mono", monospace;
+  font-family: var(--font-family) !important;
+
   @media not -moz-pref( "uc.tweak.no-panel-hint") {
     --uc-panel-hint: color-mix(
       in oklab,

@@ -85,6 +85,10 @@ splitter.devtools-horizontal-splitter {
   }
 
   position: absolute !important;
+  /* Firefox's native findbar grid area is below the browser. Anchor the
+     floating bar to the whole content grid instead of that collapsed row. */
+  grid-area: 1 / 1 / -1 / -1 !important;
+  z-index: 1 !important;
   left: var(--uc-small-floating-margin) !important;
   right: var(--uc-small-floating-margin) !important;
   width: auto !important;

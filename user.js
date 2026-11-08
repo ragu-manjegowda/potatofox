@@ -1,6 +1,14 @@
 // userchrome.css usercontent.css activate
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 
+// Default page fonts; sites can still choose their own fonts.
+user_pref("font.name.serif.x-western", "Hack Nerd Font Mono");
+user_pref("font.name.sans-serif.x-western", "Hack Nerd Font Mono");
+user_pref("font.name.monospace.x-western", "Hack Nerd Font Mono");
+user_pref("font.name.serif.x-unicode", "Hack Nerd Font Mono");
+user_pref("font.name.sans-serif.x-unicode", "Hack Nerd Font Mono");
+user_pref("font.name.monospace.x-unicode", "Hack Nerd Font Mono");
+
 // fill svg color
 user_pref("svg.context-properties.content.enabled", true);
 
