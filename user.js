@@ -28,6 +28,8 @@ user_pref("browser.urlbar.trimURLs", true);
 // show profile management in hamburger menu
 user_pref("browser.profiles.enabled", true);
 
+user_pref("browser.toolbars.bookmarks.visibility", "never");
+
 // gtk rounded corners
 user_pref("widget.gtk.rounded-bottom-corners.enabled", true);
 
@@ -96,6 +98,11 @@ user_pref("svg.context-properties.content.enabled", true);
 // Privacy hardening
 // ---------------------------------------------------------------------------
 
+user_pref("privacy.globalprivacycontrol.enabled", true);
+user_pref("signon.rememberSignons", false);
+user_pref("extensions.formautofill.creditCards.enabled", false);
+user_pref("extensions.formautofill.addresses.enabled", false);
+
 // Disable geolocation API entirely
 user_pref("geo.enabled", false);
 
@@ -129,7 +136,13 @@ user_pref("network.prefetch-next", false);
 user_pref("toolkit.telemetry.enabled", false);
 user_pref("toolkit.telemetry.unified", false);
 user_pref("toolkit.telemetry.archive.enabled", false);
+user_pref("datareporting.policy.dataSubmissionEnabled", false);
+user_pref("datareporting.healthreport.uploadEnabled", false);
+user_pref("datareporting.usage.uploadEnabled", false);
+user_pref("browser.discovery.enabled", false);
+user_pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false);
 
 // Disable studies and experiments
 user_pref("app.shield.optoutstudies.enabled", false);
 user_pref("app.normandy.enabled", false);
+user_pref("nimbus.rollouts.enabled", false);
