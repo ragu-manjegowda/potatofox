@@ -215,7 +215,7 @@ toolbarspring {
         #nav-bar-customization-target:hover,
         #PanelUI-button:hover,
         #urlbar:focus-within,
-        #urlbar[breakout][breakout-extend],
+        #urlbar:is([breakout][breakout-extend], [open]),
         #nav-bar-overflow-button[open],
         #nav-bar-overflow-button:hover,
         #nav-bar-customization-target toolbarbutton[open="true"],

@@ -164,6 +164,30 @@ file in the `chrome` directory and override the variables from `vars.css` in the
 `!important;` is necessary). keep in mind the theme defaults to using `uidensity="compact"`,
 so you will want to change the variables inside there.
 
+## GUI tests
+
+GitHub Actions runs Firefox in an isolated Arch Linux container under Xvfb and
+directly on a macOS runner. The Arch checks run offline at 1× and at 1.6×.
+The scaled configuration sets `--uc-sidebar-width` to `46px`. The macOS job uses
+Firefox's own test events and captures screenshots of its browser window.
+Both platforms verify the pinned Sidebery 5.7.0 and Userchrome Toggle Extended
+2.0.1 downloads.
+
+The suite checks sidebar centering, expansion and scrolling, toolbar hover,
+floating and docked URL popups, top and bottom Find bars, light and dark
+Solarized colors, content margins, PDF controls, and extension shortcuts.
+Each configuration uploads screenshots and logs as a `firefox-gui-*` artifact.
+
+The local Linux runner uses Firefox, Xvfb, xdotool, maim, and `marionette-driver==3.8.0`.
+
+```bash
+xvfb-run -a -s '-screen 0 1600x1000x24' \
+  python -B -u scripts/gui-firefox.py /path/to/sidebery.xpi /tmp/firefox-gui \
+  --toggle /path/to/userchrome-toggle-extended.xpi --scale 1.6 --collapsed-width 46
+```
+
+On macOS, run the Python command directly with `--firefox /Applications/Firefox.app/Contents/MacOS/firefox`.
+
 ## inspo
 
 [kikaraage](https://github.com/kikaraage/arcwtf) - arcwtf

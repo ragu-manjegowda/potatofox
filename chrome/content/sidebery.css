@@ -48,10 +48,13 @@
     }
   }
 
-  /* The Firefox collapsed sidebar is 46px wide to match the AwesomeWM panel. */
+  /* Allow tab rows to use the full width while the sidebar is collapsed. */
   @media (max-width: 52px) {
     .TabsPanel {
       --tabs-indent: 0px !important;
+    }
+    .TabsPanel .ScrollBox > .scroll-container {
+      scrollbar-width: none !important;
     }
     .bookmarks-tree {
       --bookmarks-indent: 0px !important;
@@ -62,11 +65,21 @@
     .Tab .close {
       display: none !important;
     }
-    .Tab .body {
+    .Tab .body,
+    .Tab .main-row {
+      display: flex !important;
+      align-items: center !important;
       justify-content: center !important;
+    }
+    .Tab .body {
+      padding-inline: 0 !important;
     }
     .Tab .fav {
       margin: 0 !important;
+    }
+    .Tab .main-row .fav {
+      position: relative !important;
+      inset: auto !important;
     }
   }
 
@@ -212,6 +225,7 @@
     overflow: clip !important;
 
     & .new-tab-btn {
+      --uc-new-tab-label-offset: calc(var(--tabs-inner-gap, 5px) * 2 + 18px);
       width: 100% !important;
       height: 100% !important;
 
@@ -224,12 +238,8 @@
       &::after {
         content: "New Tab";
         position: relative;
-        margin-left: calc(
-          var(--tabs-inner-gap) + var(--tabs-inner-gap) + 2px + 16px
-        ) !important;
-        width: calc(
-          100% - (var(--tabs-inner-gap) + var(--tabs-inner-gap) + 2px + 16px)
-        ) !important;
+        margin-left: var(--uc-new-tab-label-offset) !important;
+        width: calc(100% - var(--uc-new-tab-label-offset)) !important;
 
         font: var(--tabs-font);
         color: var(--tabs-normal-fg);
@@ -245,7 +255,7 @@
     }
 
     & svg {
-      margin: 0 var(--tabs-inner-gap) 0 calc(var(--tabs-inner-gap) + 2px);
+      margin: 0 var(--tabs-inner-gap, 5px) 0 calc(var(--tabs-inner-gap, 5px) + 2px);
     }
   }
 

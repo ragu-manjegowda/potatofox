@@ -1,0 +1,93 @@
+name: Firefox GUI tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  gui:
+    name: Firefox GUI / Arch Linux / ${{ matrix.setup.scale }}×
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        setup:
+          - scale: "1.0"
+            profile: standard
+          - scale: "1.6"
+            profile: scaled
+    env:
+      DISPLAY_SCALE: ${{ matrix.setup.scale }}
+      GUI_PROFILE: ${{ matrix.setup.profile }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build Arch GUI environment
+        run: docker build -f scripts/gui-firefox.Dockerfile -t potatofox-gui scripts
+      - name: Download and verify the pinned extensions
+        run: bash scripts/download-firefox-gui-addons.sh "$RUNNER_TEMP"
+      - name: Run isolated GUI tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/firefox-gui"
+          args=(--scale "$DISPLAY_SCALE")
+          if [[ "$GUI_PROFILE" == scaled ]]; then args+=(--collapsed-width 46); fi
+          docker run --rm --network none --security-opt seccomp=unconfined \
+            --user "$(id -u):$(id -g)" \
+            -v "$GITHUB_WORKSPACE:/work:ro" -w /work \
+            -v "$RUNNER_TEMP/sidebery.xpi:/sidebery.xpi:ro" \
+            -v "$RUNNER_TEMP/userchrome-toggle-extended.xpi:/toggle.xpi:ro" \
+            -v "$RUNNER_TEMP/firefox-gui:/artifacts" \
+            potatofox-gui xvfb-run -a -s '-screen 0 1600x1000x24' \
+            python -B -u scripts/gui-firefox.py /sidebery.xpi /artifacts --toggle /toggle.xpi "${args[@]}" \
+            2>&1 | tee "$RUNNER_TEMP/firefox-gui/runner.log"
+      - name: Upload GUI evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: firefox-gui-${{ matrix.setup.profile }}
+          path: ${{ runner.temp }}/firefox-gui
+          if-no-files-found: warn
+          retention-days: 7
+
+  macos:
+    name: Firefox GUI / macOS
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Install Firefox and the GUI test driver
+        run: |
+          brew install --cask firefox
+          python -m pip install marionette-driver==3.8.0
+      - name: Download and verify the pinned extensions
+        run: bash scripts/download-firefox-gui-addons.sh "$RUNNER_TEMP"
+      - name: Run native macOS GUI tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/firefox-gui"
+          python -B -u scripts/gui-firefox.py "$RUNNER_TEMP/sidebery.xpi" "$RUNNER_TEMP/firefox-gui" \
+            --toggle "$RUNNER_TEMP/userchrome-toggle-extended.xpi" \
+            --firefox /Applications/Firefox.app/Contents/MacOS/firefox \
+            2>&1 | tee "$RUNNER_TEMP/firefox-gui/runner.log"
+      - name: Upload GUI evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: firefox-gui-macos
+          path: ${{ runner.temp }}/firefox-gui
+          if-no-files-found: warn
+          retention-days: 7

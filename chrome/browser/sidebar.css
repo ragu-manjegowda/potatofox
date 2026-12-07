@@ -8,7 +8,7 @@
   }
 }
 
-#main-window:not([customizing]):has(#sidebar-box:not([hidden="true"])) {
+#main-window:not([customizing]):has(#sidebar-box:not([hidden="true"], [hidden=""])) {
   /* adjust content margin */
   &:has(#sidebar-box:not([positionend="true"])) {
     --uc-content-margin-left: 0px !important;

@@ -41,12 +41,12 @@
     box-shadow: none !important;
   }
 
-  #urlbar:is(:hover, [focused], [breakout-extend]) > .urlbar-background {
+  #urlbar:is(:hover, [focused], [breakout-extend], [open]) > .urlbar-background {
     border-color: var(--uc-solarized-accent) !important;
   }
 }
 
-#urlbar[breakout-extend] .urlbar-background {
+#urlbar:is([breakout-extend], [open]) .urlbar-background {
   --field: Field;
   --urlbar-bg: var(--toolbar-field-focus-background-color);
   @media (-moz-platform: linux) {
@@ -87,7 +87,12 @@
       max-width: 1000px;
     }
 
-    #urlbar[breakout-extend] {
+    /* Firefox paints suggestions in a popover, while the input stays in the toolbox. */
+    #navigator-toolbox:has(#urlbar:is([breakout-extend], [open])) {
+      z-index: 100 !important;
+    }
+
+    #urlbar:is([breakout-extend], [open]) {
       position: fixed !important;
       width: var(--uc-urlbar-width) !important;
       right: 0px !important;
@@ -100,9 +105,13 @@
       #urlbar-input {
         font-size: 16px !important;
       }
+
+      #urlbar-input:focus {
+        caret-color: var(--uc-solarized-accent, currentColor) !important;
+      }
     }
 
-    #urlbar:not([breakout-extend]) {
+    #urlbar:not([breakout-extend], [open]) {
       & .urlbar-input-container,
       & #urlbar-input-container {
         text-align: center !important;
